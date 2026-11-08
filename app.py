@@ -32,8 +32,9 @@ def predict():
     try:
         result = predictor.predict(url)
         return jsonify(result)
-    except Exception as exc:
-        return jsonify({"error": str(exc)}), 500
+    except Exception:
+        app.logger.exception("Prediction failed")
+        return jsonify({"error": "Prediction failed"}), 500
 
 
 @app.route("/stats", methods=["GET"])
